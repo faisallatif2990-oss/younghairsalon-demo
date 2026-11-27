@@ -289,6 +289,64 @@
         </div>
       </div>
 
+      <!-- ======= BOOKING ======= -->
+      <section class="block book-sec" id="booking">
+        <div class="wrap">
+          <div class="book-grid">
+            <div class="book-left">
+              <p class="kicker">Appointments</p>
+              <h2 class="sec">Book in <em>ten seconds.</em></h2>
+              <p class="lede" style="margin-bottom:8px">Pick a service, a day, and a time that suits you — then leave your name and number. That's the whole form.</p>
+              <a class="phone-big" href="tel:+13108220920">(310) 822-0920</a>
+              <div class="honest">
+                <span><strong>How booking works here:</strong> you send a <strong>request</strong> for the day and time you want. The salon then <strong>confirms your exact appointment by phone</strong> — nothing is final, and nothing is paid, until they call you.</span>
+              </div>
+            </div>
+
+            <form class="book-card" id="bookForm" novalidate>
+              <h3>Request an appointment</h3>
+              <p class="sub">Young Hair Salon · 2488 Lincoln Blvd, Venice</p>
+
+              <p class="step-label">1 · Choose a service</p>
+              <div class="svc-picker" id="svcPicker" role="group" aria-label="Service"></div>
+
+              <p class="step-label">2 · Pick a day</p>
+              <div class="date-strip" id="dateStrip" role="group" aria-label="Day"></div>
+
+              <p class="step-label">3 · Request a time</p>
+              <div class="time-grid" id="timeGrid" role="group" aria-label="Requested time"></div>
+
+              <p class="step-label">4 · Your details</p>
+              <div class="field">
+                <label for="bkName">Your name</label>
+                <input id="bkName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Rivera" />
+              </div>
+              <div class="field">
+                <label for="bkPhone">Phone — the salon confirms on this number</label>
+                <input id="bkPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (310) 555-0142" />
+              </div>
+              <div class="field">
+                <label for="bkNote">Note for the salon <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <textarea id="bkNote" name="note" placeholder="Anything they should know — growing out a fringe, first colour, in a hurry…"></textarea>
+              </div>
+
+              <div class="form-err" id="bookErr" role="alert"></div>
+              <button class="confirm-btn" id="confirmBtn" type="submit">Request this appointment</button>
+              <p class="fineprint">A request, not a final booking — the salon calls to confirm. Open 6 days a week.</p>
+
+              <div class="success-box" id="successBox" aria-live="polite">
+                <div class="success-banner">✓ Request received</div>
+                <div class="success-body">
+                  <span class="ref" id="succRef">YH-000000</span>
+                  <p id="succSummary"></p>
+                  <p>Keep your phone nearby — <strong>Young Hair Salon will call you to confirm</strong> your exact time. You can follow the status any time under <a href="#my-appointments" style="color:var(--green-dark);font-weight:700">My Appointments</a>.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <!-- ======= RATING ======= -->
       <div class="rating">
         <div class="wrap">
@@ -352,64 +410,6 @@
             <figure><img src="assets/gal-2.jpg" alt="A stylist cutting a woman's hair in the salon" loading="lazy" /></figure>
             <figure><img src="assets/gal-3.jpg" alt="A smiling client mid-appointment with colour foils in her hair" loading="lazy" /></figure>
             <figure><img src="assets/gal-4.jpg" alt="A blowout in progress — round brush and dryer on long chestnut hair" loading="lazy" /></figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======= BOOKING ======= -->
-      <section class="block book-sec" id="booking">
-        <div class="wrap">
-          <div class="book-grid">
-            <div class="book-left">
-              <p class="kicker">Appointments</p>
-              <h2 class="sec">Book in <em>ten seconds.</em></h2>
-              <p class="lede" style="margin-bottom:8px">Pick a service, a day, and a time that suits you — then leave your name and number. That's the whole form.</p>
-              <a class="phone-big" href="tel:+13108220920">(310) 822-0920</a>
-              <div class="honest">
-                <span><strong>How booking works here:</strong> you send a <strong>request</strong> for the day and time you want. The salon then <strong>confirms your exact appointment by phone</strong> — nothing is final, and nothing is paid, until they call you.</span>
-              </div>
-            </div>
-
-            <form class="book-card" id="bookForm" novalidate>
-              <h3>Request an appointment</h3>
-              <p class="sub">Young Hair Salon · 2488 Lincoln Blvd, Venice</p>
-
-              <p class="step-label">1 · Choose a service</p>
-              <div class="svc-picker" id="svcPicker" role="group" aria-label="Service"></div>
-
-              <p class="step-label">2 · Pick a day</p>
-              <div class="date-strip" id="dateStrip" role="group" aria-label="Day"></div>
-
-              <p class="step-label">3 · Request a time</p>
-              <div class="time-grid" id="timeGrid" role="group" aria-label="Requested time"></div>
-
-              <p class="step-label">4 · Your details</p>
-              <div class="field">
-                <label for="bkName">Your name</label>
-                <input id="bkName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Rivera" />
-              </div>
-              <div class="field">
-                <label for="bkPhone">Phone — the salon confirms on this number</label>
-                <input id="bkPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (310) 555-0142" />
-              </div>
-              <div class="field">
-                <label for="bkNote">Note for the salon <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-                <textarea id="bkNote" name="note" placeholder="Anything they should know — growing out a fringe, first colour, in a hurry…"></textarea>
-              </div>
-
-              <div class="form-err" id="bookErr" role="alert"></div>
-              <button class="confirm-btn" id="confirmBtn" type="submit">Request this appointment</button>
-              <p class="fineprint">A request, not a final booking — the salon calls to confirm. Open 6 days a week.</p>
-
-              <div class="success-box" id="successBox" aria-live="polite">
-                <div class="success-banner">✓ Request received</div>
-                <div class="success-body">
-                  <span class="ref" id="succRef">YH-000000</span>
-                  <p id="succSummary"></p>
-                  <p>Keep your phone nearby — <strong>Young Hair Salon will call you to confirm</strong> your exact time. You can follow the status any time under <a href="#my-appointments" style="color:var(--green-dark);font-weight:700">My Appointments</a>.</p>
-                </div>
-              </div>
-            </form>
           </div>
         </div>
       </section>
@@ -696,7 +696,7 @@
         $("#succSummary").innerHTML = "<strong>" + esc(req.service) + "</strong> · " + esc(req.dateLabel) + " · " + esc(req.time) + " requested for <strong>" + esc(req.name) + "</strong>.";
         $("#successBox").classList.add("show");
         renderOwner();
-        if (DB.customer && digits(DB.customer.phone) === digits(phone)) renderCustomer();
+        if (DB.customer && DB.customer.phoneDigits === digits(phone)) renderCustomer();
         $("#successBox").scrollIntoView({ block:"nearest", behavior: reduced ? "auto" : "smooth" });
       });
 
