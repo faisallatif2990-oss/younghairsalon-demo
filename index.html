@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Young Hair Salon — Venice, CA | Cuts, Colour & Styling</title>
+    <meta name="description" content="Young Hair Salon, 2488 Lincoln Blvd, Venice CA. Unisex cuts, colour and styling by Mr. and Mrs. Young. Rated 4.6 from 274 reviews. Book a requested time in ten seconds." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0a0908; --bg2:#100e0c; --panel:#15120e; --line:rgba(233,220,190,.14);
+        --ink:#f5f1e8; --muted:#b9b0a0; --gold:#c9a24b; --gold-2:#e6c87a;
+        --card:#ffffff; --card-ink:#171410; --card-muted:#6d675c;
+        --green:#1d9e57; --green-dark:#14703d;
+        --red:#d9534a;
+        --head-h:60px;
+        --font-d:'Oswald',sans-serif; --font-s:'Playfair Display',serif; --font-b:'Barlow',sans-serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+      img{display:block;max-width:100%}
+      a{color:inherit}
+      button{font-family:inherit;cursor:pointer;min-height:44px}
+      input,textarea,select{font-family:inherit;font-size:16px;min-height:44px}
+      :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+      .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+      @media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+      /* ---------- header ---------- */
+      header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(10,9,8,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+      .bar{display:flex;align-items:center;gap:18px;height:var(--head-h);width:min(1240px,100% - 32px);margin-inline:auto}
+      .brand{font-family:var(--font-d);font-weight:700;font-size:19px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+      .brand em{font-family:var(--font-s);font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;color:var(--gold);font-size:19px}
+      .brand small{display:block;font-family:var(--font-b);font-weight:600;font-size:10px;letter-spacing:.3em;color:var(--muted)}
+      nav.main{display:flex;gap:4px;margin-left:auto}
+      nav.main a{text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-radius:6px}
+      nav.main a:hover{color:var(--ink)}
+      .bar .actions{display:flex;gap:10px;margin-left:8px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.03em;border-radius:999px;padding:0 22px;min-height:44px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+      .btn svg{flex:none}
+      .btn-gold{background:var(--gold);color:#171106}
+      .btn-gold:hover{background:var(--gold-2)}
+      .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+      .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+      .btn-dark{background:var(--card-ink);color:#fff}
+      .btn-dark:hover{background:#000}
+      @media(max-width:900px){nav.main{display:none}}
+      @media(max-width:560px){
+        .brand{font-size:16px}.brand small{font-size:9px}
+        .bar{gap:10px}.bar .actions{margin-left:auto}
+        .btn{padding:0 16px;font-size:14px}
+        .btn-call-text{display:none}
+      }
+
+      /* ---------- hero scroll transformation ---------- */
+      .hero-track{height:460vh;position:relative}
+      .hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+      .hero-portrait{position:absolute;left:50%;top:calc(var(--head-h) + 2.5svh);transform:translateX(-50%);height:min(76svh,780px);aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:1px solid rgba(201,162,75,.35);box-shadow:0 40px 90px rgba(0,0,0,.65)}
+      .hero-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0}
+      .hero-portrait img:first-child{opacity:1}
+      .hero-shade{position:absolute;inset:auto 0 0 0;height:46svh;background:linear-gradient(to top,rgba(10,9,8,.92),rgba(10,9,8,0));pointer-events:none}
+      .hero-copy{position:absolute;left:5vw;bottom:9svh;z-index:5;max-width:min(640px,88vw)}
+      .hero-line{position:absolute;left:0;bottom:0;width:max-content;max-width:88vw;opacity:0;transform:translateY(26px);pointer-events:none}
+      .hero-line:first-child{position:relative;opacity:1;transform:none}
+      .hero-line h1,.hero-line h2{margin:0;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:clamp(46px,9.5vw,104px);line-height:.98;letter-spacing:.005em;color:#fff}
+      .hero-line h1 em,.hero-line h2 em{display:block;font-family:var(--font-s);font-style:italic;font-weight:600;text-transform:none;color:var(--gold);font-size:.82em;line-height:1.05}
+      .hero-counter{position:absolute;top:calc(var(--head-h) + 18px);right:5vw;z-index:6;text-align:right;font-family:var(--font-d)}
+      .hero-counter .num{font-size:clamp(30px,4.5vw,46px);font-weight:600;color:var(--gold);line-height:1}
+      .hero-counter .of{font-size:15px;color:var(--muted);letter-spacing:.2em}
+      .hero-counter .stage{display:block;margin-top:6px;font-family:var(--font-b);font-weight:600;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+      .hero-progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0%;z-index:7}
+      .scroll-hint{position:absolute;left:5vw;bottom:3.2svh;z-index:6;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+      .scroll-hint::after{content:"";width:44px;height:1px;background:var(--gold);display:inline-block}
+      @media(max-width:700px){
+        .hero-portrait{height:62svh;top:calc(var(--head-h) + 2svh)}
+        .hero-copy{left:16px;bottom:11svh}
+        .hero-counter{right:16px}
+        .scroll-hint{left:16px;bottom:4.5svh}
+      }
+      .hero-static .hero-track{height:auto}
+      .hero-static .hero-sticky{position:relative;height:100svh}
+
+      /* ---------- rating strip ---------- */
+      .rating{border-block:1px solid var(--line);background:var(--bg2)}
+      .rating .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:20px 0;text-align:center}
+      .rating .score{font-family:var(--font-d);font-size:30px;font-weight:600;color:#fff}
+      .rating .stars{color:var(--gold);font-size:20px;letter-spacing:3px}
+      .rating p{margin:0;color:var(--muted);font-size:16px}
+      .rating p strong{color:var(--ink)}
+
+      /* ---------- sections ---------- */
+      section.block{padding:96px 0}
+      @media(max-width:700px){section.block{padding:64px 0}}
+      .kicker{font-size:13.5px;font-weight:600;letter-spacing:.03em;color:var(--gold);margin:0 0 12px}
+      h2.sec{margin:0 0 14px;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:clamp(38px,6.5vw,64px);line-height:1.02;color:#fff}
+      h2.sec em{font-family:var(--font-s);font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+      .lede{color:var(--muted);max-width:56ch;margin:0 0 40px;font-size:18px}
+
+      /* services */
+      .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+      @media(max-width:700px){.svc-grid{grid-template-columns:1fr}}
+      .svc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+      .svc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+      .svc .body{padding:24px}
+      .svc h3{margin:0 0 8px;font-family:var(--font-d);font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:24px;color:#fff}
+      .svc p{margin:0 0 18px;color:var(--muted)}
+      .link-btn{background:none;border:none;color:var(--gold);font-weight:600;font-size:15px;letter-spacing:.03em;padding:8px 0;min-height:44px}
+      .link-btn:hover{color:var(--gold-2)}
+
+      /* gallery */
+      .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+      @media(max-width:900px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+      .gal-grid figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+      .gal-grid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+
+      /* ---------- booking ---------- */
+      .book-sec{background:var(--bg2);border-block:1px solid var(--line)}
+      .book-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+      @media(max-width:900px){.book-grid{grid-template-columns:1fr;gap:36px}}
+      .book-left .phone-big{display:inline-block;margin-top:10px;font-family:var(--font-d);font-size:clamp(26px,4vw,36px);font-weight:600;color:#fff;text-decoration:none;letter-spacing:.02em}
+      .book-left .phone-big:hover{color:var(--gold-2)}
+      .honest{display:flex;gap:12px;margin-top:28px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:rgba(201,162,75,.06);color:var(--muted);font-size:15.5px;max-width:52ch}
+      .honest strong{color:var(--gold-2)}
+      .book-card{background:var(--card);color:var(--card-ink);border-radius:18px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+      @media(max-width:560px){.book-card{padding:20px 16px}}
+      .book-card h3{margin:0 0 4px;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:22px;letter-spacing:.02em}
+      .book-card .sub{margin:0 0 20px;color:var(--card-muted);font-size:15px}
+      .step-label{font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--card-muted);margin:24px 0 12px}
+      .step-label:first-of-type{margin-top:6px}
+      .svc-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      @media(max-width:560px){.svc-picker{grid-template-columns:repeat(2,1fr)}}
+      .svc-opt{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:none;padding:6px 2px;color:var(--card-ink)}
+      .svc-opt .circ{width:62px;height:62px;border-radius:50%;border:2px solid #ddd6c8;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:600;font-size:19px;color:var(--card-muted);transition:all .18s;background:#faf8f3}
+      .svc-opt .lbl{font-size:13.5px;font-weight:600;text-align:center;line-height:1.25}
+      .svc-opt[aria-pressed="true"] .circ{border-color:var(--gold);background:var(--gold);color:#171106}
+      .svc-opt[aria-pressed="true"] .lbl{color:var(--card-ink)}
+      .date-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+      @media(max-width:560px){.date-strip{grid-template-columns:repeat(3,1fr)}}
+      .date-btn{background:#faf8f3;border:2px solid #e7e1d2;border-radius:12px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--card-ink)}
+      .date-btn .dow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--card-muted)}
+      .date-btn .dnum{font-family:var(--font-d);font-size:20px;font-weight:600;line-height:1.1}
+      .date-btn .dmon{font-size:11.5px;color:var(--card-muted)}
+      .date-btn[aria-pressed="true"]{border-color:var(--gold);background:#fdf6e0;box-shadow:inset 0 0 0 1px var(--gold)}
+      .time-grid{display:flex;flex-wrap:wrap;gap:8px}
+      .time-chip{background:#faf8f3;border:2px solid #e7e1d2;border-radius:999px;padding:0 16px;font-weight:600;font-size:14.5px;color:var(--card-ink)}
+      .time-chip[aria-pressed="true"]{background:var(--card-ink);border-color:var(--card-ink);color:#fff}
+      .field{margin-bottom:12px}
+      .field label{display:block;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--card-muted);margin-bottom:6px}
+      .field input,.field textarea{width:100%;border:2px solid #e7e1d2;border-radius:10px;padding:10px 14px;background:#fff;color:var(--card-ink)}
+      .field textarea{min-height:64px;resize:vertical}
+      .field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+      .form-err{display:none;background:#fdeceb;color:#8f2318;border:1px solid #f3c1bb;border-radius:10px;padding:11px 14px;font-size:15px;margin:14px 0}
+      .form-err.show{display:block}
+      .confirm-btn{width:100%;margin-top:18px;background:var(--card-ink);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;letter-spacing:.03em;padding:15px;min-height:54px}
+      .confirm-btn:hover{background:#000}
+      .confirm-btn.done{background:var(--green)}
+      .confirm-btn.done:hover{background:var(--green-dark)}
+      .fineprint{margin:12px 0 0;font-size:13.5px;color:var(--card-muted);text-align:center}
+      .success-box{display:none;margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid #bfe6cd}
+      .success-box.show{display:block}
+      .success-banner{background:var(--green);color:#fff;font-weight:700;padding:13px 16px;display:flex;gap:10px;align-items:center;font-size:16px}
+      .success-body{background:#f2fbf5;padding:16px;color:#23402e;font-size:15.5px}
+      .success-body .ref{font-family:var(--font-d);font-size:20px;letter-spacing:.06em;color:var(--green-dark)}
+      .success-body p{margin:6px 0}
+
+      /* ---------- appointments / dashboard ---------- */
+      .panel-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+      @media(max-width:560px){.panel-card{padding:20px 16px}}
+      .signin-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+      @media(max-width:700px){.signin-row{grid-template-columns:1fr}}
+      .dark-field label{display:block;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-bottom:6px}
+      .dark-field input{width:100%;background:#0d0b09;border:2px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
+      .dark-field input:focus{border-color:var(--gold);outline:none}
+      .appt{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:16px;background:#0d0b09}
+      .appt-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+      .appt .ref{font-family:var(--font-d);font-weight:600;letter-spacing:.05em;font-size:17px;color:#fff}
+      .appt .meta{color:var(--muted);font-size:15px;margin-top:4px}
+      .appt .note{color:var(--muted);font-size:14.5px;margin-top:6px}
+      .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.02em;border-radius:999px;padding:5px 12px;border:1px solid}
+      .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+      .pill-requested{color:var(--gold-2);border-color:rgba(201,162,75,.5);background:rgba(201,162,75,.08)}
+      .pill-confirmed{color:#5fd68b;border-color:rgba(29,158,87,.55);background:rgba(29,158,87,.1)}
+      .pill-completed{color:#8ecdf0;border-color:rgba(90,160,210,.5);background:rgba(90,160,210,.08)}
+      .pill-cancelled{color:#f0928a;border-color:rgba(217,83,74,.5);background:rgba(217,83,74,.08)}
+      .flag{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:#f0928a}
+      .appt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+      .review-ask{margin-top:14px;border:1px dashed rgba(201,162,75,.55);border-radius:12px;padding:16px;background:rgba(201,162,75,.06)}
+      .review-ask p{margin:0 0 10px;color:var(--ink)}
+      .empty{color:var(--muted);padding:22px 0 6px;text-align:center}
+      .msg{display:none;border-radius:10px;padding:11px 14px;font-size:15px;margin-top:14px}
+      .msg.show{display:block}
+      .msg.err{background:rgba(217,83,74,.12);color:#f0928a;border:1px solid rgba(217,83,74,.4)}
+      .msg.ok{background:rgba(29,158,87,.12);color:#5fd68b;border:1px solid rgba(29,158,87,.4)}
+      .status-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .status-btns button{background:transparent;border:1.5px solid var(--line);color:var(--muted);border-radius:999px;padding:0 15px;font-weight:700;font-size:13.5px;min-height:38px}
+      .status-btns button.cur{border-color:var(--gold);color:var(--gold-2);background:rgba(201,162,75,.1)}
+      .badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:700}
+      .dash-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+      .dash-head h3{margin:0;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:24px;color:#fff;display:flex;gap:12px;align-items:center}
+      .code-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+      @media(max-width:700px){.code-grid{grid-template-columns:1fr}}
+      .hidden{display:none !important}
+
+      /* ---------- about / visit ---------- */
+      .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+      @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:30px}}
+      .about-grid img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line)}
+      .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+      @media(max-width:560px){.facts{grid-template-columns:1fr 1fr}}
+      .fact{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
+      .fact .n{font-family:var(--font-d);font-size:26px;font-weight:600;color:var(--gold);line-height:1.1}
+      .fact .t{color:var(--muted);font-size:14px;margin-top:3px}
+      .visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+      @media(max-width:900px){.visit-grid{grid-template-columns:1fr;gap:30px}}
+      .visit-card{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--panel)}
+      .visit-card .row{padding:16px 0;border-bottom:1px solid var(--line)}
+      .visit-card .row:last-child{border-bottom:none}
+      .visit-card .k{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+      .visit-card .v{font-size:19px;color:#fff}
+      .visit-card a.v{color:var(--gold-2);text-decoration:none}
+      .visit-card a.v:hover{text-decoration:underline}
+
+      /* ---------- footer / modal ---------- */
+      footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 34px}
+      .foot-grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+      footer .fbrand{font-family:var(--font-d);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:17px}
+      footer p{color:var(--muted);margin:6px 0;font-size:15px}
+      .owner-link{background:none;border:none;color:var(--muted);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
+      .owner-link:hover{color:var(--gold-2)}
+      .modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(4,3,2,.78);padding:18px}
+      .modal.open{display:flex}
+      .modal-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(420px,100%)}
+      .modal-card h3{margin:0 0 6px;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:22px;color:#fff}
+      .modal-card p{color:var(--muted);margin:0 0 18px;font-size:15px}
+      .modal-card .row-btns{display:flex;gap:10px;margin-top:16px}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .scroll-hint::after{animation:none}
+        .gal-grid img{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#top">Young <em>hair salon</em><small>Venice · California</small></a>
+        <nav class="main" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#about">About</a>
+          <a href="#visit">Visit</a>
+          <a href="#my-appointments">My Appointments</a>
+        </nav>
+        <div class="actions">
+          <a class="btn btn-ghost" href="tel:+13108220920" aria-label="Call Young Hair Salon on (310) 822-0920"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="btn-call-text">(310) 822-0920</span></a>
+          <a class="btn btn-gold" href="#booking">Book</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ======= SCROLL TRANSFORMATION HERO ======= -->
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-sticky">
+          <div class="hero-portrait" id="heroPortrait">
+            <img src="assets/stage-1.webp" alt="The same client before his cut — long, overgrown hair" fetchpriority="high" />
+            <img src="assets/stage-2.webp" alt="The same client mid-cut — the fade going in by hand" loading="lazy" />
+            <img src="assets/stage-3.webp" alt="The same client with texture worked into the top" loading="lazy" />
+            <img src="assets/stage-4.webp" alt="The same client walking out with a finished, sharp cut" loading="lazy" />
+          </div>
+          <div class="hero-shade"></div>
+          <div class="hero-counter" aria-hidden="true">
+            <span class="num" id="heroNum">01</span> <span class="of">/ 04</span>
+            <span class="stage" id="heroStageName">Walk in</span>
+          </div>
+          <div class="hero-copy" id="heroCopy">
+            <div class="hero-line"><h1>Walk in <em>overgrown.</em></h1></div>
+            <div class="hero-line"><h2>Cut <em>by hand.</em></h2></div>
+            <div class="hero-line"><h2>Style <em>on top.</em></h2></div>
+            <div class="hero-line"><h2>Walk out <em>sharp.</em></h2></div>
+          </div>
+          <div class="scroll-hint" id="scrollHint">Scroll — watch the cut</div>
+          <div class="hero-progress" id="heroProgress"></div>
+        </div>
+      </div>
+
+      <!-- ======= RATING ======= -->
+      <div class="rating">
+        <div class="wrap">
+          <span class="score">4.6</span>
+          <span class="stars" aria-hidden="true" style="letter-spacing:0">★</span>
+          <p><strong>274 reviews</strong> on Google — a Venice neighbourhood favourite for cuts, colour and styling, for him and for her.</p>
+        </div>
+      </div>
+
+      <!-- ======= SERVICES ======= -->
+      <section class="block" id="services">
+        <div class="wrap">
+          <p class="kicker">Services</p>
+          <h2 class="sec">For him. For her. <em>For you.</em></h2>
+          <p class="lede">Men's cuts, women's cuts, colour and styling — all under one roof on Lincoln Boulevard.</p>
+          <div class="svc-grid">
+            <article class="svc">
+              <img src="assets/svc-haircut.jpg" alt="A stylist cutting a man's hair with scissors and comb in the salon" loading="lazy" />
+              <div class="body">
+                <h3>Haircut</h3>
+                <p>Precision cuts for men and women — fades, crops, long layers and classic shapes, cut by hand.</p>
+                <button class="link-btn" type="button" data-book="Haircut">Book this →</button>
+              </div>
+            </article>
+            <article class="svc">
+              <img src="assets/svc-finish.jpg" alt="A stylist finishing a woman's haircut in a bright salon" loading="lazy" />
+              <div class="body">
+                <h3>Cut &amp; Finish</h3>
+                <p>The full appointment — consultation, cut, wash and a styled finish so you leave ready, not halfway.</p>
+                <button class="link-btn" type="button" data-book="Cut &amp; Finish">Book this →</button>
+              </div>
+            </article>
+            <article class="svc">
+              <img src="assets/svc-colour.jpg" alt="A client having foil highlights applied during a colour appointment" loading="lazy" />
+              <div class="body">
+                <h3>Colour</h3>
+                <p>Full colour, roots and foil highlights, matched to your hair and how you actually wear it.</p>
+                <button class="link-btn" type="button" data-book="Colour">Book this →</button>
+              </div>
+            </article>
+            <article class="svc">
+              <img src="assets/svc-blowout.jpg" alt="A stylist blow-drying and brushing out a client's long glossy hair" loading="lazy" />
+              <div class="body">
+                <h3>Blowout &amp; Styling</h3>
+                <p>Smooth blowouts and occasion styling — volume, gloss and movement that holds past the door.</p>
+                <button class="link-btn" type="button" data-book="Blowout &amp; Styling">Book this →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= GALLERY ======= -->
+      <section class="block" id="gallery" style="padding-top:0">
+        <div class="wrap">
+          <p class="kicker">Gallery</p>
+          <h2 class="sec">Recent <em>work.</em></h2>
+          <p class="lede">Men's and women's work from the chair — cuts, colour and finishes.</p>
+          <div class="gal-grid">
+            <figure><img src="assets/gal-1.jpg" alt="A barber trimming a seated client's hair" loading="lazy" /></figure>
+            <figure><img src="assets/gal-2.jpg" alt="A stylist cutting a woman's hair in the salon" loading="lazy" /></figure>
+            <figure><img src="assets/gal-3.jpg" alt="A smiling client mid-appointment with colour foils in her hair" loading="lazy" /></figure>
+            <figure><img src="assets/gal-4.jpg" alt="A blowout in progress — round brush and dryer on long chestnut hair" loading="lazy" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= BOOKING ======= -->
+      <section class="block book-sec" id="booking">
+        <div class="wrap">
+          <div class="book-grid">
+            <div class="book-left">
+              <p class="kicker">Appointments</p>
+              <h2 class="sec">Book in <em>ten seconds.</em></h2>
+              <p class="lede" style="margin-bottom:8px">Pick a service, a day, and a time that suits you — then leave your name and number. That's the whole form.</p>
+              <a class="phone-big" href="tel:+13108220920">(310) 822-0920</a>
+              <div class="honest">
+                <span><strong>How booking works here:</strong> you send a <strong>request</strong> for the day and time you want. The salon then <strong>confirms your exact appointment by phone</strong> — nothing is final, and nothing is paid, until they call you.</span>
+              </div>
+            </div>
+
+            <form class="book-card" id="bookForm" novalidate>
+              <h3>Request an appointment</h3>
+              <p class="sub">Young Hair Salon · 2488 Lincoln Blvd, Venice</p>
+
+              <p class="step-label">1 · Choose a service</p>
+              <div class="svc-picker" id="svcPicker" role="group" aria-label="Service"></div>
+
+              <p class="step-label">2 · Pick a day</p>
+              <div class="date-strip" id="dateStrip" role="group" aria-label="Day"></div>
+
+              <p class="step-label">3 · Request a time</p>
+              <div class="time-grid" id="timeGrid" role="group" aria-label="Requested time"></div>
+
+              <p class="step-label">4 · Your details</p>
+              <div class="field">
+                <label for="bkName">Your name</label>
+                <input id="bkName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Rivera" />
+              </div>
+              <div class="field">
+                <label for="bkPhone">Phone — the salon confirms on this number</label>
+                <input id="bkPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (310) 555-0142" />
+              </div>
+              <div class="field">
+                <label for="bkNote">Note for the salon <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <textarea id="bkNote" name="note" placeholder="Anything they should know — growing out a fringe, first colour, in a hurry…"></textarea>
+              </div>
+
+              <div class="form-err" id="bookErr" role="alert"></div>
+              <button class="confirm-btn" id="confirmBtn" type="submit">Request this appointment</button>
+              <p class="fineprint">A request, not a final booking — the salon calls to confirm. Open 6 days a week.</p>
+
+              <div class="success-box" id="successBox" aria-live="polite">
+                <div class="success-banner">✓ Request received</div>
+                <div class="success-body">
+                  <span class="ref" id="succRef">YH-000000</span>
+                  <p id="succSummary"></p>
+                  <p>Keep your phone nearby — <strong>Young Hair Salon will call you to confirm</strong> your exact time. You can follow the status any time under <a href="#my-appointments" style="color:var(--green-dark);font-weight:700">My Appointments</a>.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= MY APPOINTMENTS ======= -->
+      <section class="block" id="my-appointments">
+        <div class="wrap">
+          <p class="kicker">Your visits</p>
+          <h2 class="sec">My <em>appointments.</em></h2>
+          <p class="lede">Sign in with the name and phone number you booked with to see your requests, follow their status live, or ask to cancel.</p>
+          <div class="panel-card">
+            <form class="signin-row" id="custSignin" novalidate>
+              <div class="dark-field">
+                <label for="csName">Name you booked with</label>
+                <input id="csName" type="text" autocomplete="name" placeholder="Name used when booking" />
+              </div>
+              <div class="dark-field">
+                <label for="csPhone">Phone number</label>
+                <input id="csPhone" type="tel" autocomplete="tel" placeholder="Phone used when booking" />
+              </div>
+              <button class="btn btn-gold" type="submit">View my appointments</button>
+            </form>
+            <div class="msg err" id="custMsg"></div>
+            <div id="custList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= ABOUT ======= -->
+      <section class="block" id="about" style="padding-top:0">
+        <div class="wrap">
+          <div class="about-grid">
+            <img src="assets/about.jpg" alt="Inside a bright, modern neighbourhood salon — styling chairs, arched mirrors and warm light" loading="lazy" />
+            <div>
+              <p class="kicker">About</p>
+              <h2 class="sec">The Youngs' <em>neighbourhood salon.</em></h2>
+              <p style="color:var(--muted);font-size:18px">Young Hair Salon is a unisex salon on Lincoln Boulevard in Venice, run by Mr. and Mrs. Young. Men and women come here for cuts, colour and styling — the everyday work of a neighbourhood salon, done by the family that runs it.</p>
+              <p style="color:var(--muted);font-size:18px">It holds a 4.6-star rating across 274 Google reviews and opens six days a week. Walk in overgrown — walk out sharp.</p>
+              <div class="facts">
+                <div class="fact"><div class="n">4.6 ★</div><div class="t">Google rating</div></div>
+                <div class="fact"><div class="n">274</div><div class="t">Google reviews</div></div>
+                <div class="fact"><div class="n">6 days</div><div class="t">Open every week</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= VISIT ======= -->
+      <section class="block" id="visit" style="padding-top:0">
+        <div class="wrap">
+          <div class="visit-grid">
+            <div>
+              <p class="kicker">Visit</p>
+              <h2 class="sec">On Lincoln, <em>in Venice.</em></h2>
+              <p class="lede" style="margin-bottom:24px">Find us on Lincoln Boulevard. Request a time above, or call the salon — every request is confirmed by phone.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px">
+                <a class="btn btn-gold" href="#booking">Book a chair</a>
+                <a class="btn btn-ghost" href="tel:+13108220920">Call (310) 822-0920</a>
+              </div>
+            </div>
+            <div class="visit-card">
+              <div class="row"><div class="k">Address</div><div class="v">2488 Lincoln Blvd, Venice, CA 90291</div></div>
+              <div class="row"><div class="k">Phone</div><a class="v" href="tel:+13108220920">(310) 822-0920</a></div>
+              <div class="row"><div class="k">Open</div><div class="v">6 days a week — call for today's hours</div></div>
+              <div class="row"><div class="k">Directions</div><a class="v" href="https://www.google.com/maps/search/?api=1&amp;query=Young+Hair+Salon+2488+Lincoln+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Get directions →</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= OWNER DASHBOARD ======= -->
+      <section class="block hidden" id="dashboard" style="padding-top:20px">
+        <div class="wrap">
+          <p class="kicker">Salon owner</p>
+          <h2 class="sec">Owner <em>dashboard.</em></h2>
+          <div class="panel-card">
+            <div class="dash-head">
+              <h3>Appointment requests <span class="badge hidden" id="newBadge">0</span></h3>
+              <button class="btn btn-ghost" type="button" id="ownerOut">Sign out</button>
+            </div>
+            <div id="ownerList"></div>
+          </div>
+          <div class="panel-card" style="margin-top:22px">
+            <div class="dash-head"><h3>Change owner access code</h3></div>
+            <p style="color:var(--muted);margin:10px 0 18px">The code you use to open this dashboard. Enter the current code, then choose a new one.</p>
+            <form id="codeForm" novalidate>
+              <div class="code-grid">
+                <div class="dark-field"><label for="curCode">Current code</label><input id="curCode" type="password" inputmode="numeric" autocomplete="off" /></div>
+                <div class="dark-field"><label for="newCode">New code</label><input id="newCode" type="password" inputmode="numeric" autocomplete="new-password" /></div>
+                <button class="btn btn-gold" type="submit">Update code</button>
+              </div>
+              <div class="msg" id="codeMsg"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <div class="fbrand">Young Hair Salon</div>
+            <p>2488 Lincoln Blvd, Venice, CA 90291 · (310) 822-0920</p>
+            <p>Unisex cuts, colour &amp; styling · Open 6 days a week</p>
+          </div>
+          <div style="text-align:right">
+            <button class="owner-link" type="button" id="ownerOpen">Salon Owner Sign-In</button>
+            <p>© Young Hair Salon, Venice CA</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======= OWNER SIGN-IN MODAL ======= -->
+    <div class="modal" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+      <div class="modal-card">
+        <h3 id="ownerModalTitle">Salon owner sign-in</h3>
+        <p>Enter the salon's owner access code to see appointment requests and update their status.</p>
+        <form id="ownerForm" novalidate>
+          <div class="dark-field">
+            <label for="ownerCode">Access code</label>
+            <input id="ownerCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" />
+          </div>
+          <div class="msg" id="ownerMsg"></div>
+          <div class="row-btns">
+            <button class="btn btn-gold" type="submit" style="flex:1">Open dashboard</button>
+            <button class="btn btn-ghost" type="button" id="ownerCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(s, c){ return (c||document).querySelector(s); };
+      var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+      /* ================= shared in-memory state ================= */
+      var PRESET_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+      var DB = {
+        requests: [],            /* {id, ref, service, dateISO, dateLabel, time, name, phone, note, status, cancelRequested, seen} */
+        ownerHash: PRESET_HASH,
+        ownerIn: false,
+        customer: null           /* {name, phoneDigits} */
+      };
+      var SERVICES = ["Haircut", "Cut & Finish", "Colour", "Blowout & Styling"];
+      var SHORT = { "Haircut":"HC", "Cut & Finish":"CF", "Colour":"CO", "Blowout & Styling":"BS" };
+      var TIMES = ["9:00 AM","9:45 AM","10:30 AM","11:15 AM","12:00 PM","12:45 PM","1:30 PM","2:15 PM","3:00 PM","3:45 PM","4:30 PM","5:15 PM","6:00 PM"];
+      var MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Young+Hair+Salon+2488+Lincoln+Blvd+Venice+CA+90291";
+
+      function digits(p){ return (p||"").replace(/\D/g,""); }
+      function esc(s){ return String(s||"").replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+      function sha256(str){
+        if (window.crypto && crypto.subtle && window.TextEncoder){
+          return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+            return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+          });
+        }
+        return Promise.reject(new Error("no subtle crypto"));
+      }
+
+      /* ================= hero scroll transformation ================= */
+      var track = $("#heroTrack"), imgs = $$("#heroPortrait img"), lines = $$(".hero-line"),
+          numEl = $("#heroNum"), stageEl = $("#heroStageName"), progEl = $("#heroProgress"),
+          hint = $("#scrollHint");
+      var STAGE_NAMES = ["Walk in","Cut","Style","Walk out"];
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced){
+        document.body.classList.add("hero-static");
+        imgs.forEach(function(im,i){ im.style.opacity = (i===3) ? "1" : "0"; });
+        lines.forEach(function(l,i){ l.style.opacity = (i===3) ? "1" : "0"; l.style.transform = "none"; l.style.pointerEvents = (i===3) ? "auto" : "none"; });
+        numEl.textContent = "04"; stageEl.textContent = STAGE_NAMES[3];
+        progEl.style.width = "100%"; hint.style.display = "none";
+      } else {
+        var ticking = false;
+        function heroUpdate(){
+          ticking = false;
+          var rect = track.getBoundingClientRect();
+          var total = track.offsetHeight - window.innerHeight;
+          var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+          var pos = p * 3, active = Math.round(pos);
+          imgs.forEach(function(im,i){
+            var o = Math.max(0, 1 - Math.abs(pos - i));
+            im.style.opacity = o.toFixed(3);
+            im.style.transform = "scale(" + (1 + 0.05 * Math.max(0, 1 - Math.abs(pos - i))) + ")";
+          });
+          lines.forEach(function(l,i){
+            var d = Math.abs(pos - i);
+            var o = Math.max(0, 1 - d * 1.6);
+            l.style.opacity = o.toFixed(3);
+            l.style.transform = "translateY(" + ((pos - i) * -22) + "px)";
+            l.style.pointerEvents = (i === active) ? "auto" : "none";
+          });
+          numEl.textContent = ("0" + (active + 1));
+          stageEl.textContent = STAGE_NAMES[active];
+          progEl.style.width = (p * 100).toFixed(1) + "%";
+          hint.style.opacity = p > 0.04 ? "0" : "1";
+        }
+        window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(heroUpdate); } }, { passive:true });
+        window.addEventListener("resize", heroUpdate);
+        heroUpdate();
+      }
+
+      /* ================= booking form ================= */
+      var sel = { service:null, dateISO:null, dateLabel:null, time:null };
+      var picker = $("#svcPicker"), strip = $("#dateStrip"), tgrid = $("#timeGrid");
+
+      SERVICES.forEach(function(s){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "svc-opt"; b.setAttribute("aria-pressed","false");
+        b.innerHTML = '<span class="circ">' + SHORT[s] + '</span><span class="lbl">' + esc(s) + '</span>';
+        b.addEventListener("click", function(){
+          sel.service = s;
+          $$(".svc-opt", picker).forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        });
+        picker.appendChild(b);
+      });
+      function pickService(s){
+        sel.service = s;
+        $$(".svc-opt", picker).forEach(function(o, i){ o.setAttribute("aria-pressed", SERVICES[i] === s ? "true" : "false"); });
+      }
+      $$("[data-book]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          pickService(btn.getAttribute("data-book"));
+          document.getElementById("booking").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        });
+      });
+
+      var now = new Date();
+      for (var d = 0; d < 6; d++){
+        (function(offset){
+          var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+          var iso = dt.toISOString().slice(0,10);
+          var dow = dt.toLocaleDateString("en-US", { weekday:"short" });
+          var mon = dt.toLocaleDateString("en-US", { month:"short" });
+          var label = dt.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" });
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "date-btn"; b.setAttribute("aria-pressed","false");
+          b.innerHTML = '<span class="dow">' + (offset === 0 ? "Today" : dow) + '</span><span class="dnum">' + dt.getDate() + '</span><span class="dmon">' + mon + '</span>';
+          b.addEventListener("click", function(){
+            sel.dateISO = iso; sel.dateLabel = label;
+            $$(".date-btn", strip).forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+          });
+          strip.appendChild(b);
+        })(d);
+      }
+      TIMES.forEach(function(t){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "time-chip"; b.setAttribute("aria-pressed","false"); b.textContent = t;
+        b.addEventListener("click", function(){
+          sel.time = t;
+          $$(".time-chip", tgrid).forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        });
+        tgrid.appendChild(b);
+      });
+
+      function makeRef(){
+        var s = (Date.now().toString(36) + Math.floor(Math.random()*46656).toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,"");
+        return "YH-" + s.slice(-6);
+      }
+
+      $("#bookForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var name = $("#bkName").value.trim(), phone = $("#bkPhone").value.trim(), note = $("#bkNote").value.trim();
+        var err = $("#bookErr");
+        function fail(m){ err.textContent = m; err.classList.add("show"); err.scrollIntoView({ block:"nearest", behavior: reduced ? "auto" : "smooth" }); }
+        err.classList.remove("show");
+        if (!sel.service) return fail("Please choose a service — step 1.");
+        if (!sel.dateISO) return fail("Please pick a day — step 2.");
+        if (!sel.time) return fail("Please request a time — step 3.");
+        if (name.length < 2) return fail("Please add your name so the salon knows who is coming.");
+        if (digits(phone).length < 7) return fail("Please add a phone number — the salon confirms your appointment by phone.");
+        var req = {
+          id: Date.now(), ref: makeRef(), service: sel.service, dateISO: sel.dateISO, dateLabel: sel.dateLabel,
+          time: sel.time, name: name, phone: phone, note: note, status: "Requested", cancelRequested: false, seen: false
+        };
+        DB.requests.unshift(req);
+        var btn = $("#confirmBtn");
+        btn.textContent = "✓ Requested — the salon will call to confirm"; btn.classList.add("done");
+        $("#succRef").textContent = req.ref;
+        $("#succSummary").innerHTML = "<strong>" + esc(req.service) + "</strong> · " + esc(req.dateLabel) + " · " + esc(req.time) + " requested for <strong>" + esc(req.name) + "</strong>.";
+        $("#successBox").classList.add("show");
+        renderOwner();
+        if (DB.customer && digits(DB.customer.phone) === digits(phone)) renderCustomer();
+        $("#successBox").scrollIntoView({ block:"nearest", behavior: reduced ? "auto" : "smooth" });
+      });
+
+      /* ================= customer: My Appointments ================= */
+      function statusPill(st){ return '<span class="pill pill-' + st.toLowerCase() + '">' + st + '</span>'; }
+      function renderCustomer(){
+        var box = $("#custList");
+        if (!DB.customer){ box.innerHTML = ""; return; }
+        var mine = DB.requests.filter(function(r){ return digits(r.phone) === DB.customer.phoneDigits; });
+        if (!mine.length){
+          box.innerHTML = '<p class="empty">No appointments found for this name and number yet. Book above — your requests will appear here.</p>';
+          return;
+        }
+        box.innerHTML = "";
+        mine.forEach(function(r){
+          var el = document.createElement("div"); el.className = "appt";
+          var html = '<div class="appt-top"><span class="ref">' + esc(r.ref) + ' · ' + esc(r.service) + '</span>' + statusPill(r.status) + '</div>' +
+            '<div class="meta">' + esc(r.dateLabel) + ' · ' + esc(r.time) + ' requested · for ' + esc(r.name) + '</div>';
+          if (r.note) html += '<div class="note">“' + esc(r.note) + '”</div>';
+          if (r.status === "Requested") html += '<div class="meta" style="margin-top:8px">Waiting for the salon to call and confirm this time.</div>';
+          if (r.status === "Confirmed") html += '<div class="meta" style="margin-top:8px">Confirmed by the salon — see you on the day.</div>';
+          if (r.cancelRequested && r.status !== "Cancelled") html += '<span class="flag">Cancellation requested — the salon will confirm by phone.</span>';
+          if (r.status === "Completed"){
+            html += '<div class="review-ask"><p><strong>How was your visit?</strong> If the Youngs looked after you, a Google review means the world to a neighbourhood salon.</p>' +
+              '<a class="btn btn-gold" href="' + MAPS_URL + '" target="_blank" rel="noopener">Leave a Google review</a></div>';
+          }
+          if ((r.status === "Requested" || r.status === "Confirmed") && !r.cancelRequested){
+            html += '<div class="appt-actions"><button class="btn btn-ghost" type="button" data-cancel="' + r.id + '">Request cancellation</button></div>';
+          }
+          el.innerHTML = html;
+          box.appendChild(el);
+        });
+        $$("[data-cancel]", box).forEach(function(b){
+          b.addEventListener("click", function(){
+            var r = DB.requests.filter(function(x){ return x.id === Number(b.getAttribute("data-cancel")); })[0];
+            if (r){ r.cancelRequested = true; renderCustomer(); renderOwner(); }
+          });
+        });
+      }
+      $("#custSignin").addEventListener("submit", function(e){
+        e.preventDefault();
+        var name = $("#csName").value.trim(), phone = $("#csPhone").value.trim();
+        var msg = $("#custMsg"); msg.className = "msg";
+        if (name.length < 2 || digits(phone).length < 7){
+          msg.textContent = "Enter the name and phone number you booked with."; msg.classList.add("show","err"); return;
+        }
+        DB.customer = { name: name, phoneDigits: digits(phone) };
+        renderCustomer();
+        $("#custList").scrollIntoView({ block:"nearest", behavior: reduced ? "auto" : "smooth" });
+      });
+
+      /* ================= owner ================= */
+      var modal = $("#ownerModal");
+      function openModal(){ modal.classList.add("open"); setTimeout(function(){ $("#ownerCode").focus(); }, 60); }
+      function closeModal(){ modal.classList.remove("open"); }
+      $("#ownerOpen").addEventListener("click", openModal);
+      $("#ownerCancel").addEventListener("click", closeModal);
+      modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+
+      $("#ownerForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var code = $("#ownerCode").value.trim(), msg = $("#ownerMsg");
+        msg.className = "msg";
+        sha256(code).then(function(h){
+          if (h === DB.ownerHash){
+            DB.ownerIn = true;
+            DB.requests.forEach(function(r){ r.seen = true; });
+            closeModal();
+            $("#dashboard").classList.remove("hidden");
+            renderOwner();
+            document.getElementById("dashboard").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          } else {
+            msg.textContent = "That code doesn't match. Please try again."; msg.classList.add("show","err");
+          }
+        }).catch(function(){
+          msg.textContent = "This browser can't verify the code here."; msg.classList.add("show","err");
+        });
+      });
+      $("#ownerOut").addEventListener("click", function(){
+        DB.ownerIn = false;
+        $("#dashboard").classList.add("hidden");
+        document.querySelector("footer").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      });
+
+      var STATUSES = ["Requested","Confirmed","Completed","Cancelled"];
+      function renderOwner(){
+        var badge = $("#newBadge");
+        var fresh = DB.requests.filter(function(r){ return !r.seen && r.status === "Requested"; }).length;
+        badge.textContent = fresh; badge.classList.toggle("hidden", fresh === 0);
+        if (!DB.ownerIn) return;
+        var box = $("#ownerList");
+        if (!DB.requests.length){
+          box.innerHTML = '<p class="empty">No appointment requests yet. New requests from the booking form will appear here.</p>';
+          return;
+        }
+        box.innerHTML = "";
+        DB.requests.forEach(function(r){
+          var el = document.createElement("div"); el.className = "appt";
+          var html = '<div class="appt-top"><span class="ref">' + esc(r.ref) + ' · ' + esc(r.service) + '</span>' + statusPill(r.status) + '</div>' +
+            '<div class="meta"><strong style="color:var(--ink)">' + esc(r.name) + '</strong> · <a href="tel:' + esc(digits(r.phone)) + '" style="color:var(--gold-2)">' + esc(r.phone) + '</a></div>' +
+            '<div class="meta">' + esc(r.dateLabel) + ' · ' + esc(r.time) + ' requested</div>';
+          if (r.note) html += '<div class="note">“' + esc(r.note) + '”</div>';
+          if (r.cancelRequested && r.status !== "Cancelled") html += '<span class="flag">Customer asked to cancel — please call to confirm.</span>';
+          html += '<div class="status-btns" role="group" aria-label="Set status">';
+          STATUSES.forEach(function(st){
+            html += '<button type="button" data-id="' + r.id + '" data-st="' + st + '"' + (r.status === st ? ' class="cur"' : '') + '>' + st + '</button>';
+          });
+          html += '</div>';
+          el.innerHTML = html;
+          box.appendChild(el);
+        });
+        $$("[data-st]", box).forEach(function(b){
+          b.addEventListener("click", function(){
+            var r = DB.requests.filter(function(x){ return x.id === Number(b.getAttribute("data-id")); })[0];
+            if (r){
+              r.status = b.getAttribute("data-st"); r.seen = true;
+              if (r.status !== "Requested" && r.status !== "Confirmed") r.cancelRequested = r.cancelRequested && r.status === "Cancelled" ? false : r.cancelRequested;
+              renderOwner(); renderCustomer();
+            }
+          });
+        });
+      }
+
+      $("#codeForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var cur = $("#curCode").value.trim(), nw = $("#newCode").value.trim(), msg = $("#codeMsg");
+        msg.className = "msg";
+        function fail(m){ msg.textContent = m; msg.classList.add("show","err"); }
+        if (!cur || !nw) return fail("Enter both the current code and a new code.");
+        if (nw.length < 4) return fail("The new code needs at least 4 characters.");
+        sha256(cur).then(function(h){
+          if (h !== DB.ownerHash) return fail("The current code doesn't match.");
+          sha256(nw).then(function(h2){
+            DB.ownerHash = h2;
+            $("#curCode").value = ""; $("#newCode").value = "";
+            msg.textContent = "Owner access code updated. Use the new code next time you sign in.";
+            msg.classList.add("show","ok");
+          });
+        }).catch(function(){ fail("This browser can't verify the code here."); });
+      });
+    })();
+    </script>
+  </body>
+</html>
