@@ -34,9 +34,9 @@
       /* ---------- header ---------- */
       header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(10,9,8,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
       .bar{display:flex;align-items:center;gap:18px;height:var(--head-h);width:min(1240px,100% - 32px);margin-inline:auto}
-      .brand{font-family:var(--font-d);font-weight:700;font-size:19px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+      .brand{font-family:var(--font-d);font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
       .brand em{font-family:var(--font-s);font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;color:var(--gold);font-size:19px}
-      .brand small{display:block;font-family:var(--font-b);font-weight:600;font-size:10px;letter-spacing:.3em;color:var(--muted)}
+      .brand small{display:block;font-family:var(--font-b);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:none;color:var(--muted)}
       nav.main{display:flex;gap:4px;margin-left:auto}
       nav.main a{text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-radius:6px}
       nav.main a:hover{color:var(--ink)}
@@ -51,7 +51,7 @@
       .btn-dark:hover{background:#000}
       @media(max-width:900px){nav.main{display:none}}
       @media(max-width:560px){
-        .brand{font-size:16px}.brand small{font-size:9px}
+        .brand{font-size:16px}.brand small{font-size:10px}
         .bar{gap:10px}.bar .actions{margin-left:auto}
         .btn{padding:0 16px;font-size:14px}
         .btn-call-text{display:none}
@@ -60,7 +60,7 @@
       /* ---------- hero scroll transformation ---------- */
       .hero-track{height:460vh;position:relative}
       .hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
-      .hero-portrait{position:absolute;left:50%;top:calc(var(--head-h) + 2.5svh);transform:translateX(-50%);height:min(76svh,780px);aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:1px solid rgba(201,162,75,.35);box-shadow:0 40px 90px rgba(0,0,0,.65)}
+      .hero-portrait{position:absolute;left:50%;top:calc(var(--head-h) + 2.5svh);transform:translateX(-50%);height:min(76svh,780px);aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.65)}
       .hero-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0}
       .hero-portrait img:first-child{opacity:1}
       .hero-shade{position:absolute;inset:auto 0 0 0;height:46svh;background:linear-gradient(to top,rgba(10,9,8,.92),rgba(10,9,8,0));pointer-events:none}
@@ -70,11 +70,11 @@
       .hero-line h1,.hero-line h2{margin:0;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:clamp(46px,9.5vw,104px);line-height:.98;letter-spacing:.005em;color:#fff}
       .hero-line h1 em,.hero-line h2 em{display:block;font-family:var(--font-s);font-style:italic;font-weight:600;text-transform:none;color:var(--gold);font-size:.82em;line-height:1.05}
       .hero-counter{position:absolute;top:calc(var(--head-h) + 18px);right:5vw;z-index:6;text-align:right;font-family:var(--font-d)}
-      .hero-counter .num{font-size:clamp(30px,4.5vw,46px);font-weight:600;color:var(--gold);line-height:1}
+      .hero-counter .num{font-size:clamp(30px,4.5vw,46px);font-weight:600;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
       .hero-counter .of{font-size:15px;color:var(--muted);letter-spacing:.2em}
-      .hero-counter .stage{display:block;margin-top:6px;font-family:var(--font-b);font-weight:600;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+      .hero-counter .stage{display:block;margin-top:6px;font-family:var(--font-b);font-weight:600;font-size:12px;letter-spacing:.05em;color:var(--ink)}
       .hero-progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0%;z-index:7}
-      .scroll-hint{position:absolute;left:5vw;bottom:3.2svh;z-index:6;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+      .scroll-hint{position:absolute;left:5vw;bottom:3.2svh;z-index:6;font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;gap:10px}
       .scroll-hint::after{content:"";width:44px;height:1px;background:var(--gold);display:inline-block}
       @media(max-width:700px){
         .hero-portrait{height:62svh;top:calc(var(--head-h) + 2svh)}
@@ -82,13 +82,17 @@
         .hero-counter{right:16px}
         .scroll-hint{left:16px;bottom:4.5svh}
       }
+      /* desktop hero: the stage fills the viewport — portrait large, headline and counter composed around it */
+      @media(min-width:701px){
+        .hero-portrait{top:calc(var(--head-h) + 2svh);height:min(90svh,940px);aspect-ratio:4/5}
+      }
       .hero-static .hero-track{height:auto}
       .hero-static .hero-sticky{position:relative;height:100svh}
 
       /* ---------- rating strip ---------- */
       .rating{border-block:1px solid var(--line);background:var(--bg2)}
       .rating .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:20px 0;text-align:center}
-      .rating .score{font-family:var(--font-d);font-size:30px;font-weight:600;color:#fff}
+      .rating .score{font-family:var(--font-d);font-size:30px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
       .rating .stars{color:var(--gold);font-size:20px;letter-spacing:3px}
       .rating p{margin:0;color:var(--muted);font-size:16px}
       .rating p strong{color:var(--ink)}
@@ -126,7 +130,7 @@
       .book-left .phone-big:hover{color:var(--gold-2)}
       .honest{display:flex;gap:12px;margin-top:28px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:rgba(201,162,75,.06);color:var(--muted);font-size:15.5px;max-width:52ch}
       .honest strong{color:var(--gold-2)}
-      .book-card{background:var(--card);color:var(--card-ink);border-radius:18px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+      .book-card{background:var(--card);color:var(--card-ink);border-radius:18px;padding:28px;box-shadow:0 24px 56px rgba(0,0,0,.45)}
       @media(max-width:560px){.book-card{padding:20px 16px}}
       .book-card h3{margin:0 0 4px;font-family:var(--font-d);font-weight:600;text-transform:uppercase;font-size:22px;letter-spacing:.02em}
       .book-card .sub{margin:0 0 20px;color:var(--card-muted);font-size:15px}
@@ -135,14 +139,14 @@
       .svc-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
       @media(max-width:560px){.svc-picker{grid-template-columns:repeat(2,1fr)}}
       .svc-opt{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:none;padding:6px 2px;color:var(--card-ink)}
-      .svc-opt .circ{width:62px;height:62px;border-radius:50%;border:2px solid #ddd6c8;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:600;font-size:19px;color:var(--card-muted);transition:all .18s;background:#faf8f3}
+      .svc-opt .circ{width:62px;height:62px;border-radius:50%;border:2px solid #ddd6c8;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:600;font-size:19px;color:var(--card-muted);transition:border-color .18s,background-color .18s,color .18s;background:#faf8f3}
       .svc-opt .lbl{font-size:13.5px;font-weight:600;text-align:center;line-height:1.25}
       .svc-opt[aria-pressed="true"] .circ{border-color:var(--gold);background:var(--gold);color:#171106}
       .svc-opt[aria-pressed="true"] .lbl{color:var(--card-ink)}
       .date-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
       @media(max-width:560px){.date-strip{grid-template-columns:repeat(3,1fr)}}
-      .date-btn{background:#faf8f3;border:2px solid #e7e1d2;border-radius:12px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--card-ink)}
-      .date-btn .dow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--card-muted)}
+      .date-btn{background:#faf8f3;border:2px solid #e7e1d2;border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--card-ink)}
+      .date-btn .dow{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--card-muted)}
       .date-btn .dnum{font-family:var(--font-d);font-size:20px;font-weight:600;line-height:1.1}
       .date-btn .dmon{font-size:11.5px;color:var(--card-muted)}
       .date-btn[aria-pressed="true"]{border-color:var(--gold);background:#fdf6e0;box-shadow:inset 0 0 0 1px var(--gold)}
@@ -163,7 +167,7 @@
       .fineprint{margin:12px 0 0;font-size:13.5px;color:var(--card-muted);text-align:center}
       .success-box{display:none;margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid #bfe6cd}
       .success-box.show{display:block}
-      .success-banner{background:var(--green);color:#fff;font-weight:700;padding:13px 16px;display:flex;gap:10px;align-items:center;font-size:16px}
+      .success-banner{background:var(--green);color:#fff;font-weight:700;padding:12px 16px;display:flex;gap:10px;align-items:center;font-size:16px}
       .success-body{background:#f2fbf5;padding:16px;color:#23402e;font-size:15.5px}
       .success-body .ref{font-family:var(--font-d);font-size:20px;letter-spacing:.06em;color:var(--green-dark)}
       .success-body p{margin:6px 0}
@@ -189,7 +193,7 @@
       .pill-cancelled{color:#f0928a;border-color:rgba(217,83,74,.5);background:rgba(217,83,74,.08)}
       .flag{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:#f0928a}
       .appt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-      .review-ask{margin-top:14px;border:1px dashed rgba(201,162,75,.55);border-radius:12px;padding:16px;background:rgba(201,162,75,.06)}
+      .review-ask{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(201,162,75,.06)}
       .review-ask p{margin:0 0 10px;color:var(--ink)}
       .empty{color:var(--muted);padding:22px 0 6px;text-align:center}
       .msg{display:none;border-radius:10px;padding:11px 14px;font-size:15px;margin-top:14px}
@@ -210,17 +214,17 @@
       .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
       @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:30px}}
       .about-grid img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line)}
-      .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+      .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
       @media(max-width:560px){.facts{grid-template-columns:1fr 1fr}}
       .fact{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg2)}
-      .fact .n{font-family:var(--font-d);font-size:26px;font-weight:600;color:var(--gold);line-height:1.1}
+      .fact .n{font-family:var(--font-d);font-size:26px;font-weight:600;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
       .fact .t{color:var(--muted);font-size:14px;margin-top:3px}
       .visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
       @media(max-width:900px){.visit-grid{grid-template-columns:1fr;gap:30px}}
-      .visit-card{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--panel)}
+      .visit-card{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--panel)}
       .visit-card .row{padding:16px 0;border-bottom:1px solid var(--line)}
       .visit-card .row:last-child{border-bottom:none}
-      .visit-card .k{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+      .visit-card .k{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--gold);margin-bottom:4px}
       .visit-card .v{font-size:19px;color:#fff}
       .visit-card a.v{color:var(--gold-2);text-decoration:none}
       .visit-card a.v:hover{text-decoration:underline}
@@ -228,7 +232,7 @@
       /* ---------- footer / modal ---------- */
       footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 34px}
       .foot-grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
-      footer .fbrand{font-family:var(--font-d);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:17px}
+      footer .fbrand{font-family:var(--font-d);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:17px}
       footer p{color:var(--muted);margin:6px 0;font-size:15px}
       .owner-link{background:none;border:none;color:var(--muted);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
       .owner-link:hover{color:var(--gold-2)}
@@ -279,10 +283,10 @@
             <span class="stage" id="heroStageName">Walk in</span>
           </div>
           <div class="hero-copy" id="heroCopy">
-            <div class="hero-line"><h1>Walk in <em>overgrown.</em></h1></div>
-            <div class="hero-line"><h2>Cut <em>by hand.</em></h2></div>
-            <div class="hero-line"><h2>Style <em>on top.</em></h2></div>
-            <div class="hero-line"><h2>Walk out <em>sharp.</em></h2></div>
+            <div class="hero-line"><h1>Walk in <em>overgrown</em></h1></div>
+            <div class="hero-line"><h2>Cut <em>by hand</em></h2></div>
+            <div class="hero-line"><h2>Style <em>on top</em></h2></div>
+            <div class="hero-line"><h2>Walk out <em>sharp</em></h2></div>
           </div>
           <div class="scroll-hint" id="scrollHint">Scroll — watch the cut</div>
           <div class="hero-progress" id="heroProgress"></div>
@@ -295,7 +299,7 @@
           <div class="book-grid">
             <div class="book-left">
               <p class="kicker">Appointments</p>
-              <h2 class="sec">Book in <em>ten seconds.</em></h2>
+              <h2 class="sec">Book in <em>ten seconds</em></h2>
               <p class="lede" style="margin-bottom:8px">Pick a service, a day, and a time that suits you — then leave your name and number. That's the whole form.</p>
               <a class="phone-big" href="tel:+13108220920">(310) 822-0920</a>
               <div class="honest">
@@ -360,7 +364,7 @@
       <section class="block" id="services">
         <div class="wrap">
           <p class="kicker">Services</p>
-          <h2 class="sec">For him. For her. <em>For you.</em></h2>
+          <h2 class="sec">For him. For her. <em>For you</em></h2>
           <p class="lede">Men's cuts, women's cuts, colour and styling — all under one roof on Lincoln Boulevard.</p>
           <div class="svc-grid">
             <article class="svc">
@@ -403,7 +407,7 @@
       <section class="block" id="gallery" style="padding-top:0">
         <div class="wrap">
           <p class="kicker">Gallery</p>
-          <h2 class="sec">Recent <em>work.</em></h2>
+          <h2 class="sec">Recent <em>work</em></h2>
           <p class="lede">Men's and women's work from the chair — cuts, colour and finishes.</p>
           <div class="gal-grid">
             <figure><img src="assets/gal-1.jpg" alt="A barber trimming a seated client's hair" loading="lazy" /></figure>
@@ -418,7 +422,7 @@
       <section class="block" id="my-appointments">
         <div class="wrap">
           <p class="kicker">Your visits</p>
-          <h2 class="sec">My <em>appointments.</em></h2>
+          <h2 class="sec">My <em>appointments</em></h2>
           <p class="lede">Sign in with the name and phone number you booked with to see your requests, follow their status live, or ask to cancel.</p>
           <div class="panel-card">
             <form class="signin-row" id="custSignin" novalidate>
@@ -445,7 +449,7 @@
             <img src="assets/about.jpg" alt="Inside a bright, modern neighbourhood salon — styling chairs, arched mirrors and warm light" loading="lazy" />
             <div>
               <p class="kicker">About</p>
-              <h2 class="sec">The Youngs' <em>neighbourhood salon.</em></h2>
+              <h2 class="sec">The Youngs' <em>neighbourhood salon</em></h2>
               <p style="color:var(--muted);font-size:18px">Young Hair Salon is a unisex salon on Lincoln Boulevard in Venice, run by Mr. and Mrs. Young. Men and women come here for cuts, colour and styling — the everyday work of a neighbourhood salon, done by the family that runs it.</p>
               <p style="color:var(--muted);font-size:18px">It holds a 4.6-star rating across 274 Google reviews and opens six days a week. Walk in overgrown — walk out sharp.</p>
               <div class="facts">
@@ -464,7 +468,7 @@
           <div class="visit-grid">
             <div>
               <p class="kicker">Visit</p>
-              <h2 class="sec">On Lincoln, <em>in Venice.</em></h2>
+              <h2 class="sec">On Lincoln, <em>in Venice</em></h2>
               <p class="lede" style="margin-bottom:24px">Find us on Lincoln Boulevard. Request a time above, or call the salon — every request is confirmed by phone.</p>
               <div style="display:flex;flex-wrap:wrap;gap:12px">
                 <a class="btn btn-gold" href="#booking">Book a chair</a>
@@ -485,7 +489,7 @@
       <section class="block hidden" id="dashboard" style="padding-top:20px">
         <div class="wrap">
           <p class="kicker">Salon owner</p>
-          <h2 class="sec">Owner <em>dashboard.</em></h2>
+          <h2 class="sec">Owner <em>dashboard</em></h2>
           <div class="panel-card">
             <div class="dash-head">
               <h3>Appointment requests <span class="badge hidden" id="newBadge">0</span></h3>
